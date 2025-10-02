@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Portfolio - Jess C. Cabante</title>
+
+  <style>
+    /* Base Reset & Typography */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: Arial, sans-serif;
+      color: #111;
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background-color: #333;
+      padding: 0 20px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-links li {
+      position: relative;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 15px 20px;
+      color: white;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .nav-links a:hover {
+      background-color: #575757;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #444;
+      min-width: 150px;
+      z-index: 1000;
+      flex-direction: column;
+    }
+
+    .dropdown-menu li a {
+      padding: 12px 16px;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        flex-direction: column;
+      }
+
+      .dropdown-menu {
+        position: static;
+      }
+    }
+
+    /* INTRO SECTION */
+    .intro {
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .container {
+      display: flex;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .background, .hobbies {
+      background-color: tan;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      max-width: 400px;
+    }
+
+    /* SIMULATIONS & CONTROLS */
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      margin: 0;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    input[type="number"] {
+      width: 110px;
+      padding: 6px;
+      font-size: 0.95rem;
+    }
+
+    input[type="range"] {
+      width: 320px;
+    }
+
+    button {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #2b6cb0;
+      background: #3182ce;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .output {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #e6eef8;
+      background: #fbfdff;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .values {
+      min-width: 220px;
+    }
+
+    .values p {
+      margin: 6px 0;
+      font-family: monospace;
+    }
+
+    .note {
+      color: #666;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    canvas {
+      border-radius: 8px;
+      background: linear-gradient(180deg,#f8fbff,#ffffff);
+      box-shadow: 0 6px 18px rgba(25,41,64,0.06);
+    }
+
+    hr {
+      height: 11px;
+      color: #000000;
+      background-color: #000000;
+      margin: 30px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <ul class="nav-links">
+      <li><a href="#">About me</a></li>
+      <li class="dropdown">
+        <a href="#">Activities ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="#">Activity 1</a></li>
+          <li><a href="#">Activity 2</a></li>
+          <li><a href="#">Activity 3</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- INTRODUCTION -->
+  <br><br>
+  <div class="intro">
+    <h1>Welcome!</h1>
+    <p>Hello, and welcome to my website. My name is Jess C. Cabante, you can call me J in short, and I’m glad you're here.</p>
+    <p>This page is a brief introduction about who I am and what I do. I have a passion for coding and programming and enjoy working on creative and meaningful projects. Feel free to explore the site to learn more about my work!</p>
+  </div>
+
+  <div class="container">
+    <div class="background">
+      <h1>ELEMENTARY SCHOOL: Cebu City SDA Elementary School</h1>
+      <h1>JUNIOR HIGH: UV - Pardo Campus (Grade 7-8)</h1>
+      <h1>JUNIOR HIGH: CIT-U (Grade 9-10)</h1>
+      <h1>SENIOR HIGH: CIT-U</h1>
+    </div>
+
+    <div class="hobbies">
+      <p>I like to play games and learn the source code of said game.</p>
+      <p>I used to have a goal to make a game by the end of the year and I've been consistent at it.</p>
+      <p>That is all for now. I hope that anyone who opens this website finds it informative.</p>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- ACTIVITY 1 -->
+  <div style="background-color:#000000; padding:320px; border-radius:8px; position:relative;">
+    <h1 style="color:aliceblue;font-weight: 1000; position: absolute; top: 20px; left: 20px;">Activity No. 1</h1>
+  </div>
+
+  <div style="background-color: peachpuff; padding: 20px;">
+    <h1 style="color:red">Word problem:</h1>
+    <pre>You are the engineer in charge of designing a Ferris wheel for an amusement park.
+The Ferris wheel has its center located 18 meters above the ground and a diameter of 15 meters.
+This means each seat moves in a perfect circle of radius 7.5 meters.
+The Ferris wheel makes one full rotation every 60 seconds.
+
+One afternoon, a passenger gets on the Ferris wheel at the lowest point of the ride (directly below the center).
+As the wheel begins to rotate counterclockwise at a constant speed, you are asked to determine:</pre>
+    <pre>
+<b>1.</b> What is the passenger's height above the ground after 15 seconds?
+<b>2.</b> After how many seconds will the passenger first reach the highest point of the Ferris wheel?
+</pre>
+  </div>
+
+  <hr>
+
+  <div style="background-color: blanchedalmond; padding: 20px;">
+    <h1 style="color:crimson">Question 1:</h1>
+    <p><b>"What is the passenger's height above the ground after 15 seconds?"</b></p>
+
+    <h2>Formulas:</h2>
+    <pre>
+Degrees: θ = 2π * t / ROTATION_TIME
+Y-coordinate: y = center_y + radius·sin(θ)</pre>
+
+    <h2>Solution:</h2>
+    <pre>
+θ = 2π * 15 / 60 = π/2 ≈ 1.571 radians
+y = 18 + 7.5 * sin(π/2) = 18 + 7.5 * 1 = <b>25.5 meters</b>
+</pre>
+
+  <h1 style="color:crimson">Question 2:</h1>
+  <p><b>"After how many seconds will the passenger first reach the highest point of the Ferris wheel?"</b></p>
+  <h2>Formulas:</h2>
+  <pre>
+   r = t / 2
+  </pre>
+  <p><b>Given:</b></p>
+  <pre>
+   Center height: 18 meters
+   Diameter: 15 meters
+   Radius: 7.5 meters
+   Full rotation time: 60 seconds
+   Starting point: Bottom of the Ferris Wheel
+  </pre>
+  <h2> Solution:</h2>
+  <pre>
+    r = 60 / 2
+    r = 30 seconds
+  </pre>
+
+  <!-- SIMULATION 1: TIME TO POSITION -->
+  <h1>Finding Position with Time</h1>
+  <p id="result"></p>
+
+  <p class="lead">
+    Enter time (seconds) between <strong>0</strong> and <strong>60</strong>. The page computes the angle and (x, y) position for a rotating point on a circle:
+    <em>radius = 15 m</em>, center height = <em>18 m</em>, one full rotation = <em>60 s</em>.
+  </p>
+
+  <div class="controls" aria-label="controls">
+    <div>
+      <label for="timeInput">Time (seconds)</label><br/>
+      <input id="timeInput2" type="number" step="0.1" min="0" max="60" value="0" aria-describedby="timeDesc">
+      <div id="timeDesc" class="note">Allowed range: 0 – 60</div>
+    </div>
+
+    <div style="min-width:360px;">
+      <label for="timeRange">Time slider</label><br/>
+      <input id="timeRange" type="range" min="0" max="60" step="0.1" value="0">
+    </div>
+
+    <div style="align-self:end">
+      <button id="computeBtn1" type="button">Compute</button>
+    </div>
+  </div>
+
+  <div class="output" role="region" aria-live="polite">
+    <div class="values">
+      <p id="timeText">t = 0.0 s</p>
+      <p id="angleText">θ = 0.000 rad</p>
+      <p id="posText">x = 15.00 m, y = 18.00 m</p>
+    </div>
+    <div>
+      <canvas id="circleCanvas" width="360" height="260" aria-label="circle visualization"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+  // --- SIMULATION 1 (Time to Position) ---
+  const RADIUS_T = 15.0;
+  const CENTER_Y_T = 18.0;
+  const ROTATION_TIME_T = 60;
+  const TWO_PI_T = 2 * Math.PI;
+
+  const timeInput = document.getElementById('timeInput2');
+  const timeRange = document.getElementById('timeRange');
+  const computeBtnTime = document.getElementById('computeBtn1');
+  const timeText = document.getElementById('timeText');
+  const angleText = document.getElementById('angleText');
+  const posText = document.getElementById('posText');
+  const canvasTime = document.getElementById('circleCanvas');
+  const ctxTime = canvasTime.getContext('2d');
+
+  function drawSceneTime(xMeters, yMeters) {
+    ctxTime.clearRect(0, 0, canvasTime.width, canvasTime.height);
+    const padding = 18;
+    const scale = Math.min((canvasTime.width - 2 * padding) / (RADIUS_T * 2 + 10),
+                           (canvasTime.height - 2 * padding) / (RADIUS_T * 2 + 40));
+    const cx = padding + (RADIUS_T + 10) * scale;
+    const cy = canvasTime.height / 2;
+
+    ctxTime.beginPath();
+    ctxTime.arc(cx, cy, RADIUS_T * scale, 0, Math.PI * 2);
+    ctxTime.lineWidth = 2;
+    ctxTime.strokeStyle = '#2b6cb0';
+    ctxTime.stroke();
+
+    const px = cx + xMeters * scale;
+    const relY = yMeters - CENTER_Y_T;
+    const py = cy - relY * scale;
+
+    ctxTime.beginPath();
+    ctxTime.arc(px, py, 6, 0, Math.PI * 2);
+    ctxTime.fillStyle = '#e53e3e';
+    ctxTime.fill();
+  }
+
+function updateForTime(t) {
+  if (isNaN(t) || t < 0 || t > ROTATION_TIME_T) {
+    alert(`Invalid time! Please enter 0–${ROTATION_TIME_T}.`);
+    return;
+  }
+  const omega = TWO_PI_T / ROTATION_TIME_T;
+  const theta = omega * t;
+
+  // Shift so that t=0 starts at the bottom
+  const x = RADIUS_T * Math.cos(theta - Math.PI / 2);
+  const y = CENTER_Y_T + RADIUS_T * Math.sin(theta - Math.PI / 2);
+
+  timeText.textContent = `t = ${t.toFixed(1)} s`;
+  angleText.textContent = `θ = ${theta.toFixed(3)} rad`;
+  posText.textContent = `x = ${x.toFixed(2)} m, y = ${y.toFixed(2)} m`;
+
+  drawSceneTime(x, y);
+}
+
+  timeRange.addEventListener('input', e => {
+    const val = parseFloat(e.target.value);
+    timeInput.value = val;
+    updateForTime(val);
+  });
+
+  timeInput.addEventListener('input', e => {
+    let val = parseFloat(e.target.value);
+    if (isNaN(val)) val = 0;
+    if (val < 0) val = 0;
+    if (val > ROTATION_TIME_T) val = ROTATION_TIME_T;
+    timeRange.value = val;
+    updateForTime(val);
+  });
+
+  computeBtnTime.addEventListener('click', () => {
+    const t = parseFloat(timeInput.value);
+    updateForTime(t);
+  });
+
+  updateForTime(0);
+</script>
+
+<br><hr style="height: 11px; color: #000000; background-color: #000000;"><br>
+
+<!-- SIMULATION 2: X TO POSITIONS -->
+ <div style="background-color:cornsilk ;">
+<h1>Circle Position from X</h1>
+<p>
+  Circle radius = <b>15 m</b>, center = (0, 18). Full rotation = <b>60 s</b>.
+  Enter a horizontal coordinate <b>x</b> between –15 and 15 to find possible positions and times.
+</p>
+
+<div class="controls">
+  <label for="xInput">Enter x (m):</label>
+  <input id="xInput" type="number" step="0.1" min="-15" max="15" value="0">
+  <button id="computeXBtn">Compute</button>
+</div>
+
+</div>
+
+<div class="output" id="resultX">Waiting for input…</div>
+<canvas id="circleCanvasX" width="360" height="300"></canvas>
+
+<script>
+  // --- SIMULATION 2 (From X to Position) ---
+  const RADIUS_X = 15.0;
+  const CENTER_X_X = 0.0;
+  const CENTER_Y_X = 18.0;
+  const FULL_ROTATION_X = 60.0;
+  const TAU_X = 2 * Math.PI;
+
+  const xInput = document.getElementById("xInput");
+  const computeXBtn = document.getElementById("computeXBtn");
+  const resultDivX = document.getElementById("resultX");
+  const canvasX = document.getElementById("circleCanvasX");
+  const ctxX = canvasX.getContext("2d");
+
+  function computeForX(x) {
+    if (Math.abs(x - CENTER_X_X) > RADIUS_X) {
+      resultDivX.textContent = `Invalid x! Outside circle boundary.`;
+      drawSceneX(null, null, x);
+      return;
+    }
+
+    const cosTheta = x / RADIUS_X;
+    const theta = Math.acos(cosTheta);
+
+    const deltaY = Math.sqrt(RADIUS_X * RADIUS_X - x * x);
+    const yTop = CENTER_Y_X + deltaY;
+    const yBottom = CENTER_Y_X - deltaY;
+
+    const tTop = (theta / TAU_X) * FULL_ROTATION_X;
+    const tBottom = ((TAU_X - theta) / TAU_X) * FULL_ROTATION_X;
+
+    resultDivX.innerHTML =
+      `At x = ${x.toFixed(2)} m:<br>` +
+      `1) y = ${yTop.toFixed(2)} m (top), time = ${tTop.toFixed(2)} s<br>` +
+      `2) y = ${yBottom.toFixed(2)} m (bottom), time = ${tBottom.toFixed(2)} s`;
+
+    drawSceneX(yTop, yBottom, x);
+  }
+
+  function drawSceneX(yTop, yBottom, xMeters) {
+    ctxX.clearRect(0, 0, canvasX.width, canvasX.height);
+    const padding = 20;
+    const scale = (canvasX.width - 2 * padding) / (2 * RADIUS_X + 10);
+    const cx = canvasX.width / 2;
+    const cy = canvasX.height / 2;
+
+    ctxX.beginPath();
+    ctxX.arc(cx, cy, RADIUS_X * scale, 0, TAU_X);
+    ctxX.strokeStyle = "#2563eb";
+    ctxX.lineWidth = 2;
+    ctxX.stroke();
+
+    const px = cx + xMeters * scale;
+    ctxX.beginPath();
+    ctxX.moveTo(px, cy - RADIUS_X * scale);
+    ctxX.lineTo(px, cy + RADIUS_X * scale);
+    ctxX.setLineDash([5, 4]);
+    ctxX.strokeStyle = "#94a3b8";
+    ctxX.stroke();
+    ctxX.setLineDash([]);
+
+    if (yTop !== null && yBottom !== null) {
+      const pyTop = cy - (yTop - CENTER_Y_X) * scale;
+      const pyBottom = cy - (yBottom - CENTER_Y_X) * scale;
+
+      ctxX.beginPath();
+      ctxX.arc(px, pyTop, 6, 0, TAU_X);
+      ctxX.fillStyle = "#e11d48";
+      ctxX.fill();
+
+      ctxX.beginPath();
+      ctxX.arc(px, pyBottom, 6, 0, TAU_X);
+      ctxX.fillStyle = "#16a34a";
+      ctxX.fill();
+
+      ctxX.fillStyle = "#333";
+      ctxX.font = "12px system-ui";
+      ctxX.fillText("Top", px + 8, pyTop);
+      ctxX.fillText("Bottom", px + 8, pyBottom);
+    }
+  }
+
+  computeXBtn.addEventListener("click", () => {
+    const x = parseFloat(xInput.value);
+    computeForX(x);
+  });
+
+  computeForX(0);
+</script>
+
+<br>
+<hr style="height: 11px; color: #000000; background-color: #000000;">
+<br>
+
+<div style="background-color: antiquewhite;">
+<h1>Circle Position from Y</h1>
+<p>
+  Circle radius = <b>15 m</b>, center = (0, 18). Full rotation = <b>60 s</b>.<br>
+  Enter a vertical coordinate <b>y</b> between 3 and 33 to find possible positions and times.
+</p>
+
+<div class="controls">
+  <label for="yInput">Enter y (m):</label>
+  <input id="yInput" type="number" step="0.1" min="3" max="33" value="18">
+  <button id="computeBtn">Compute</button>
+</div>
+
+</div>
+
+<div class="output" id="result">Waiting for input…</div>
+<canvas id="canvas" width="360" height="300"></canvas>
+
+<script>
+  // --- SIMULATION 3 (From Y to Position) ---
+  const RADIUS_Y = 15.0;
+  const CENTER_X_Y = 0.0;
+  const CENTER_Y_Y = 18.0;
+  const FULL_ROTATION_Y = 60.0;
+  const TWO_PI_Y = 2 * Math.PI;
+
+  // DOM references (make sure these exist in your HTML!)
+  const yInput = document.getElementById('yInput');
+  const computeBtnY = document.getElementById('computeBtn');
+  const resultDivY = document.getElementById('result');
+  const canvasY = document.getElementById('canvas');
+  const ctxY = canvasY.getContext('2d');
+
+  function computeForY(y) {
+    // validate range
+    if (isNaN(y) || Math.abs(y - CENTER_Y_Y) > RADIUS_Y) {
+      resultDivY.textContent = 'Invalid y! It lies outside the circle\'s boundary.';
+      drawSceneY(null, null, y);
+      return;
+    }
+
+    const dy = y - CENTER_Y_Y;
+
+    // compute horizontal intersections
+    const deltaX = Math.sqrt(Math.max(0, RADIUS_Y * RADIUS_Y - dy * dy));
+    const xLeft = CENTER_X_Y - deltaX;
+    const xRight = CENTER_X_Y + deltaX;
+
+    // compute angle safely
+    const ratio = dy / RADIUS_Y;
+    const clamped = Math.max(-1, Math.min(1, ratio));
+    const theta = Math.asin(clamped);
+
+    // compute times
+    const tAscend = ((TWO_PI_Y - theta) / TWO_PI_Y) * FULL_ROTATION_Y;
+    const tDescend = (theta / TWO_PI_Y) * FULL_ROTATION_Y;
+
+    // display results
+    resultDivY.innerHTML =
+      `At y = ${y.toFixed(2)} m:<br>` +
+      `Possible x positions: ${xLeft.toFixed(2)} m (left), ${xRight.toFixed(2)} m (right)<br>` +
+      `Possible times to reach y during rotation:<br>` +
+      `1) t = ${tDescend.toFixed(2)} s (descending side)<br>` +
+      `2) t = ${tAscend.toFixed(2)} s (ascending side)`;
+
+    drawSceneY(xLeft, xRight, y);
+  }
+
+  function drawSceneY(xLeft, xRight, yMeters) {
+    ctxY.clearRect(0, 0, canvasY.width, canvasY.height);
+
+    const pad = 40;
+    const scale = Math.min(
+      (canvasY.width - 2 * pad) / (2 * RADIUS_Y + 4),
+      (canvasY.height - 2 * pad) / (2 * RADIUS_Y + 4)
+    );
+    const cx = canvasY.width / 2;
+    const cy = canvasY.height / 2;
+
+    // draw circle
+    ctxY.beginPath();
+    ctxY.arc(cx, cy, RADIUS_Y * scale, 0, TWO_PI_Y);
+    ctxY.lineWidth = 2;
+    ctxY.strokeStyle = '#2563eb';
+    ctxY.stroke();
+
+    // draw center dot
+    ctxY.beginPath();
+    ctxY.arc(cx, cy, 3, 0, TWO_PI_Y);
+    ctxY.fillStyle = '#2563eb';
+    ctxY.fill();
+
+    if (xLeft === null || xRight === null) {
+      ctxY.fillStyle = '#a00';
+      ctxY.fillText('No intersection (invalid y)', cx - 60, cy);
+      return;
+    }
+
+    // compute pixel positions
+    const pxLeft = cx + xLeft * scale;
+    const pxRight = cx + xRight * scale;
+    const py = cy - (yMeters - CENTER_Y_Y) * scale;
+
+    // dashed helper lines
+    ctxY.setLineDash([6, 4]);
+    ctxY.beginPath();
+    ctxY.moveTo(pxLeft, cy - RADIUS_Y * scale);
+    ctxY.lineTo(pxLeft, cy + RADIUS_Y * scale);
+    ctxY.moveTo(pxRight, cy - RADIUS_Y * scale);
+    ctxY.lineTo(pxRight, cy + RADIUS_Y * scale);
+    ctxY.strokeStyle = '#94a3b8';
+    ctxY.lineWidth = 1;
+    ctxY.stroke();
+    ctxY.setLineDash([]);
+
+    // mark left point
+    ctxY.beginPath();
+    ctxY.arc(pxLeft, py, 6, 0, TWO_PI_Y);
+    ctxY.fillStyle = '#e11d48';
+    ctxY.fill();
+
+    // mark right point
+    ctxY.beginPath();
+    ctxY.arc(pxRight, py, 6, 0, TWO_PI_Y);
+    ctxY.fillStyle = '#16a34a';
+    ctxY.fill();
+
+    // labels
+    ctxY.fillStyle = '#111';
+    ctxY.font = '12px system-ui, Arial';
+    ctxY.fillText('Left x', pxLeft + 8, py - 6);
+    ctxY.fillText('Right x', pxRight + 8, py - 6);
+
+    // legend
+    ctxY.fillStyle = '#333';
+    ctxY.fillText(`y = ${yMeters.toFixed(2)} m`, canvasY.width - 150, 18);
+  }
+
+  // button listener
+  computeBtnY.addEventListener('click', () => {
+    const yVal = parseFloat(yInput.value);
+    computeForY(yVal);
+  });
+
+  // initialize with default
+  const initialY = parseFloat(yInput.value);
+  computeForY(isNaN(initialY) ? CENTER_Y_Y : initialY);
+</script>
+
+</body>
+</html>
